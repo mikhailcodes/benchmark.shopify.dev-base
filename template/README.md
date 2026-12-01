@@ -31,7 +31,7 @@ yarn dev
 | `yarn lint` | `eslint frontend` |
 | `yarn check:boundary` | Verify the __NS_TITLE__/Horizon cart contract still holds |
 | `yarn push` / `yarn pull` | Sync the unpublished development theme |
-| `shopify theme check` | Compare against the recorded baseline (9 offenses, all stock Horizon) |
+| `shopify theme check` | Compare against the baseline recorded in `.claude/CLAUDE.md` |
 
 Never run `yarn build` or `yarn push` unprompted — CI compiles assets, and push
 writes to a real theme.
@@ -57,8 +57,7 @@ Everything __NS_TITLE__ owns carries the `__NS__-` prefix, so a Horizon upgrade 
 
 ## Base theme
 
-Horizon **__HORIZON_VERSION__**, seeded from [`Shopify/horizon`](https://github.com/Shopify/horizon)
-at `__HORIZON_SHA__`. The baseline commit in this repository's history is unmodified Horizon, so a
+Horizon **__HORIZON_VERSION__**, seeded from __HORIZON_SOURCE__. The baseline commit in this repository's history is unmodified Horizon, so a
 diff against it is exactly the __NS_TITLE__ layer.
 
 Six stock files carry additive edits and three are deleted — all of them on the

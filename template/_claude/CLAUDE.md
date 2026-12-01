@@ -182,7 +182,7 @@ metafield first. Those survive an upgrade untouched.
 
 ### Baselines
 
-- Base theme: **Horizon __HORIZON_VERSION__**, seeded from `Shopify/horizon@__HORIZON_SHA__` (main). The baseline commit is unmodified, so `git diff` against it is
+- Base theme: **Horizon __HORIZON_VERSION__**, seeded from __HORIZON_SOURCE__. The baseline commit is unmodified, so `git diff` against it is
   exactly the __NS_TITLE__ layer.
 - `shopify theme check`: __THEME_CHECK_BASELINE__ Pre-existing offences in
   stock Horizon files are not ours to fix; compare against this number rather
@@ -197,8 +197,8 @@ metafield first. Those survive an upgrade untouched.
 
 ## Environments
 
-Not wired yet. The store exists and does **not** run Horizon today — this repo is
-a new theme for it, so nothing here is live until someone publishes it.
+Nothing here is live until someone publishes it. Record each theme id below as
+it is wired.
 
 | Theme | Role |
 |-------|------|
@@ -338,7 +338,7 @@ the contract; these are the rules it checks.
 - **A submit button's `name` and `value` never reach the cart.** The library
   builds its payload with `new FormData(form)`, which leaves out the submitter.
   Anything the button was carrying — a selling plan, a line property — belongs
-  in a real input. See the `selling_plan` mirror in `__NS__-product-buy-box`.
+  in a real input. Mirror it into a hidden input inside the form.
 - **Horizon's cart scripts stay off the page:** `product-form`,
   `sticky-add-to-cart`, `fly-to-cart`, `cart-drawer`, `quick-order-list` and the
   standard-actions override. Two libraries on one submit is a double add.
