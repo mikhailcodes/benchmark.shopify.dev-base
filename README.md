@@ -9,7 +9,36 @@ cd ~/Developer/my-new-theme
 bun ~/Developer/benchmark.shopify.dev-base/setup.ts
 ```
 
-Add `--yes` to accept every default without prompting.
+Add `--yes` to accept every default without prompting, or `--config setup.config.json`
+to answer from a file (needed for agents and CI: readline drops piped stdin under Bun).
+Run it from the target directory, never from this repository. Setup refuses to run where
+`setup.ts` and `template/` sit side by side.
+
+```json
+{
+  "projectName": "acme",
+  "namespace": "acme",
+  "horizonSource": "latest",
+  "horizonRef": "",
+  "cartOwner": "liquid-ajax-cart",
+  "githubIntegration": true,
+  "storeUrl": "acme.myshopify.com",
+  "themeToken": "shptka_...",
+  "storefrontPassword": "",
+  "devThemeId": "123456789",
+  "pullThemeId": "",
+  "install": true,
+  "installTooling": true,
+  "commit": true
+}
+```
+
+Every key is optional and falls back to the defaults below. `horizonSource` is `latest`,
+`ref`, `store` or `keep`; `store` needs `storeUrl`, `themeToken` and `pullThemeId`.
+Horizon publishes no tags, so `horizonRef` is a branch or a full commit sha.
+
+Dependencies install through `corepack yarn`, falling back to `npx corepack yarn`
+when the `corepack` binary is missing (Homebrew's Node ships without it).
 
 ## What it asks
 
@@ -22,7 +51,8 @@ Add `--yes` to accept every default without prompting.
 | Deploy | GitHub integration owns the live theme | the alternative is CLI push only |
 | Credentials | skip | writes the gitignored `shopify.theme.toml` |
 | Install and verify | yes | `yarn install`, then type-check, lint, boundary, build |
-| Install Benchmark tooling | yes | installs the `benchmark-tools` and `mattpocock-skills` Claude Code plugins when missing; `"installTooling": false` in a config file skips it |
+| Install Benchmark tooling | yes | installs the `benchmark-tools` and `mattpocock-skills` Claude Code plugins when missing |
+| Commit each stage | yes | pristine Horizon first, the layer second |
 
 ## Project workflow
 
@@ -70,7 +100,7 @@ Substitution happens on file contents and on paths:
 | `__NS__` | the namespace (`kula`) |
 | `__NS_TITLE__` | capitalised (`Kula`) — `__NS_TITLE__Element`, `__NS__Settings` |
 | `__PACKAGE__` | the package name |
-| `__HORIZON_VERSION__`, `__HORIZON_SHA__` | what was actually pulled |
+| `__HORIZON_VERSION__`, `__HORIZON_SOURCE__` | what was actually pulled: version, and the commit or store theme it came from |
 | `__THEME_CHECK_BASELINE__` | what theme check actually measured |
 
 Dotfiles are stored with a leading underscore (`_gitignore`, `_claude/`,
